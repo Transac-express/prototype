@@ -10,79 +10,452 @@
 <helmet data-dc-atomics="">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Mulish:wght@400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:'Mulish',system-ui,sans-serif;color:#1a1a1c;background:#f5f5f4;-webkit-font-smoothing:antialiased;line-height:1.55}
-a{color:inherit;text-decoration:none}
-img{max-width:100%}
-.page{--green:#1f1f22;--gold:#8e8e93;overflow:hidden}
-.wrap{max-width:1200px;margin:0 auto;padding:0 40px}
-.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.04;letter-spacing:-.01em}
-.mono{font-family:'Space Mono',monospace}
-.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#8e8e93)}
-.green{color:var(--green,#1f1f22)}
-.gold{font-style:italic;color:var(--green,#1f1f22)}
-.muted{color:#6c6c70}
-.bgGreen{background:var(--green,#1f1f22);color:#f3f3f3}
-.card{background:#ffffff;border:1px solid #e7e7e7;border-radius:3px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:2px;font-weight:700;font-size:14px;letter-spacing:.01em;cursor:pointer;border:1px solid transparent;transition:transform .18s ease,filter .18s ease,background .18s ease,color .18s ease;font-family:'Mulish',sans-serif}
-.btn:hover{transform:translateY(-2px)}
-.btnP{background:var(--green,#1f1f22);color:#f5f5f5}
-.btnP:hover{filter:brightness(1.6)}
-.btnG{background:var(--green,#1f1f22);color:#f5f5f5}
-.btnG:hover{filter:brightness(1.6)}
-.btnO{background:transparent;border-color:#cfcfcf;color:#1a1a1c}
-.btnO:hover{border-color:var(--green,#1f1f22);color:var(--green,#1f1f22)}
-.hdr{position:sticky;top:0;z-index:50;background:rgba(245,245,244,.86);backdrop-filter:blur(10px);border-bottom:1px solid #e7e7e7}
-.hdrIn{height:74px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:23px;letter-spacing:.04em}
-.logo b{color:var(--green,#1f1f22)}
-.nav{display:flex;gap:30px;font-size:14px;font-weight:600}
-.nav a{color:#4a4a4c;transition:color .15s}
-.nav a:hover{color:#1a1a1c}
-.ph{background:repeating-linear-gradient(45deg,#e9e9e8,#e9e9e8 11px,#dedede 11px,#dedede 22px);display:flex;align-items:center;justify-content:center;border-radius:3px}
-.ph span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:#76767a;background:#f5f5f4;padding:6px 12px;border-radius:2px;text-transform:uppercase}
-.sect{padding:96px 0}
-.kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px}
-.kicker .ln{width:42px;height:1px;background:var(--green,#1f1f22)}
-.tag{display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:2px;font-weight:700}
-.tagDef{background:#1f1f22;color:#f3f3f3}
-.tagDen{background:#e8e8ea;color:#55555b}
-.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
-.feat{display:flex;gap:14px;padding:16px 0;border-top:1px solid #ededed}
-.feat .lab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9e;width:120px;flex:none;padding-top:2px}
-.rng{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:5px;background:#e2e2e2;outline:none;margin:14px 0}
-.rng::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--green,#1f1f22);cursor:pointer;border:4px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.rng::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--green,#1f1f22);cursor:pointer;border:4px solid #ffffff}
-.seg{padding:11px 0;flex:1;text-align:center;border:1px solid #dcdcdc;background:#ffffff;cursor:pointer;font-weight:700;font-size:14px;color:#6c6c70;transition:all .15s}
-.seg:hover{color:var(--green,#1f1f22)}
-.seg.on{background:var(--green,#1f1f22);color:#f3f3f3;border-color:var(--green,#1f1f22)}
-.mtog{display:flex;background:#e8e8e8;border-radius:3px;padding:5px;gap:5px}
-.mbtn{flex:1;padding:14px;text-align:center;border-radius:2px;cursor:pointer;font-weight:700;font-size:15px;color:#6c6c70;transition:all .18s;font-family:'Cormorant Garamond',serif;font-size:20px}
-.mbtn.on{background:#ffffff;color:var(--green,#1f1f22);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.fld{display:block;width:100%;padding:14px 16px;border:1px solid #dcdcdc;border-radius:2px;background:#ffffff;font-family:'Mulish',sans-serif;font-size:15px;color:#1a1a1c;transition:border .15s}
-.fld:focus{outline:none;border-color:var(--green,#1f1f22)}
-.flab{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#76767a;margin-bottom:8px;display:block}
-.faqQ{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0;cursor:pointer}
-.faqRow{border-top:1px solid #dddddd}
-.faqIc{width:30px;height:30px;flex:none;border:1px solid #cccccc;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;color:var(--green,#1f1f22)}
-.faqRow.open .faqIc{background:var(--green,#1f1f22);color:#f3f3f3;border-color:var(--green,#1f1f22);transform:rotate(45deg)}
-.faqA{padding:0 50px 28px 0;color:#56565a;max-width:760px;animation:fade .3s ease}
-@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-.stat .n{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:46px;line-height:1;color:var(--green,#1f1f22)}
-.bigres{font-family:'Cormorant Garamond',serif;font-weight:700;line-height:.95}
-.propimg{height:200px}
-.pillRow{display:flex;flex-wrap:wrap;gap:10px}
-.divln{height:1px;background:#e7e7e7}
-.fnote{font-size:12px;color:#9a9a9e;line-height:1.5}
-.rgerow{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 18px;border:1px solid #dcdcdc;border-radius:3px;background:#f4f4f5;cursor:pointer;margin-bottom:24px;transition:border .15s}
-.rgerow:hover{border-color:var(--green,#1f1f22)}
-.rgesw{width:48px;height:27px;border-radius:20px;background:#cfcfcf;flex:none;padding:3px;transition:background .2s}
-.rgesw.on{background:var(--green,#1f1f22)}
-.rgeKnob{width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.rgesw.on .rgeKnob{transform:translateX(21px)}
-.reqbox{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:3px;background:#f0f0f2;border:1px solid #e0e0e4;margin:14px 0 26px}
-.foot a:hover{color:#f3f3f3}
-.logoImg{height:52px;width:auto;display:block}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Mulish", system-ui, sans-serif;
+  color: #1a1a1c;
+  background: #f5f5f4;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+}
+.page {
+  --green: #1f1f22;
+  --gold: #8e8e93;
+  overflow: hidden;
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.serif {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+.mono {
+  font-family: "Space Mono", monospace;
+}
+.eyebrow {
+  font-family: "Space Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold, #8e8e93);
+}
+.green {
+  color: var(--green, #1f1f22);
+}
+.gold {
+  font-style: italic;
+  color: var(--green, #1f1f22);
+}
+.muted {
+  color: #6c6c70;
+}
+.bgGreen {
+  background: var(--green, #1f1f22);
+  color: #f3f3f3;
+}
+.card {
+  background: #ffffff;
+  border: 1px solid #e7e7e7;
+  border-radius: 3px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    transform 0.18s ease,
+    filter 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
+  font-family: "Mulish", sans-serif;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btnP {
+  background: var(--green, #1f1f22);
+  color: #f5f5f5;
+}
+.btnP:hover {
+  filter: brightness(1.6);
+}
+.btnG {
+  background: var(--green, #1f1f22);
+  color: #f5f5f5;
+}
+.btnG:hover {
+  filter: brightness(1.6);
+}
+.btnO {
+  background: transparent;
+  border-color: #cfcfcf;
+  color: #1a1a1c;
+}
+.btnO:hover {
+  border-color: var(--green, #1f1f22);
+  color: var(--green, #1f1f22);
+}
+.hdr {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 245, 244, 0.86);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e7e7e7;
+}
+.hdrIn {
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: 0.04em;
+}
+.logo b {
+  color: var(--green, #1f1f22);
+}
+.nav {
+  display: flex;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.nav a {
+  color: #4a4a4c;
+  transition: color 0.15s;
+}
+.nav a:hover {
+  color: #1a1a1c;
+}
+.ph {
+  background: repeating-linear-gradient(45deg, #e9e9e8, #e9e9e8 11px, #dedede 11px, #dedede 22px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+}
+.ph span {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #76767a;
+  background: #f5f5f4;
+  padding: 6px 12px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.sect {
+  padding: 96px 0;
+}
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kicker .ln {
+  width: 42px;
+  height: 1px;
+  background: var(--green, #1f1f22);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 2px;
+  font-weight: 700;
+}
+.tagDef {
+  background: #1f1f22;
+  color: #f3f3f3;
+}
+.tagDen {
+  background: #e8e8ea;
+  color: #55555b;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.feat {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #ededed;
+}
+.feat .lab {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a9a9e;
+  width: 120px;
+  flex: none;
+  padding-top: 2px;
+}
+.rng {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 5px;
+  background: #e2e2e2;
+  outline: none;
+  margin: 14px 0;
+}
+.rng::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green, #1f1f22);
+  cursor: pointer;
+  border: 4px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.rng::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--green, #1f1f22);
+  cursor: pointer;
+  border: 4px solid #ffffff;
+}
+.seg {
+  padding: 11px 0;
+  flex: 1;
+  text-align: center;
+  border: 1px solid #dcdcdc;
+  background: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  color: #6c6c70;
+  transition: all 0.15s;
+}
+.seg:hover {
+  color: var(--green, #1f1f22);
+}
+.seg.on {
+  background: var(--green, #1f1f22);
+  color: #f3f3f3;
+  border-color: var(--green, #1f1f22);
+}
+.mtog {
+  display: flex;
+  background: #e8e8e8;
+  border-radius: 3px;
+  padding: 5px;
+  gap: 5px;
+}
+.mbtn {
+  flex: 1;
+  padding: 14px;
+  text-align: center;
+  border-radius: 2px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: #6c6c70;
+  transition: all 0.18s;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+}
+.mbtn.on {
+  background: #ffffff;
+  color: var(--green, #1f1f22);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.fld {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dcdcdc;
+  border-radius: 2px;
+  background: #ffffff;
+  font-family: "Mulish", sans-serif;
+  font-size: 15px;
+  color: #1a1a1c;
+  transition: border 0.15s;
+}
+.fld:focus {
+  outline: none;
+  border-color: var(--green, #1f1f22);
+}
+.flab {
+  font-family: "Space Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #76767a;
+  margin-bottom: 8px;
+  display: block;
+}
+.faqQ {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 0;
+  cursor: pointer;
+}
+.faqRow {
+  border-top: 1px solid #dddddd;
+}
+.faqIc {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border: 1px solid #cccccc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: all 0.2s;
+  color: var(--green, #1f1f22);
+}
+.faqRow.open .faqIc {
+  background: var(--green, #1f1f22);
+  color: #f3f3f3;
+  border-color: var(--green, #1f1f22);
+  transform: rotate(45deg);
+}
+.faqA {
+  padding: 0 50px 28px 0;
+  color: #56565a;
+  max-width: 760px;
+  animation: fade 0.3s ease;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.stat .n {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--green, #1f1f22);
+}
+.bigres {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  line-height: 0.95;
+}
+.propimg {
+  height: 200px;
+}
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.divln {
+  height: 1px;
+  background: #e7e7e7;
+}
+.fnote {
+  font-size: 12px;
+  color: #9a9a9e;
+  line-height: 1.5;
+}
+.rgerow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 18px;
+  border: 1px solid #dcdcdc;
+  border-radius: 3px;
+  background: #f4f4f5;
+  cursor: pointer;
+  margin-bottom: 24px;
+  transition: border 0.15s;
+}
+.rgerow:hover {
+  border-color: var(--green, #1f1f22);
+}
+.rgesw {
+  width: 48px;
+  height: 27px;
+  border-radius: 20px;
+  background: #cfcfcf;
+  flex: none;
+  padding: 3px;
+  transition: background 0.2s;
+}
+.rgesw.on {
+  background: var(--green, #1f1f22);
+}
+.rgeKnob {
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+.rgesw.on .rgeKnob {
+  transform: translateX(21px);
+}
+.reqbox {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 3px;
+  background: #f0f0f2;
+  border: 1px solid #e0e0e4;
+  margin: 14px 0 26px;
+}
+.foot a:hover {
+  color: #f3f3f3;
+}
+.logoImg {
+  height: 52px;
+  width: auto;
+  display: block;
+}
 </style>
 </helmet>
 <div class="page" style="{{ rootStyle }}">
@@ -123,54 +496,114 @@ img{max-width:100%}
 </x-dc>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/x-dc" data-dc-script data-props="{&quot;primaryGreen&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#1f1f22&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#1f1f22&quot;,&quot;#2c2c30&quot;,&quot;#3a3a3e&quot;,&quot;#111113&quot;]},&quot;accentGold&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#8e8e93&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#8e8e93&quot;,&quot;#76767a&quot;,&quot;#a0a0a5&quot;,&quot;#5f5f64&quot;]},&quot;showStats&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
 class Component extends DCLogic {
-  state = { mode:'deficit', travaux:80000, foncier:9600, tmi:41, duree:9, prix:200000, rge:false, openFaq:0, sent:false };
-  fmt(n){ return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(Math.round(n)); }
-  renderVals(){
-    const s=this.state, tmi=s.tmi/100, ps=0.172;
-    const impFoncier=Math.min(s.travaux,s.foncier);
-    const reste=s.travaux-impFoncier;
-    const cap=s.rge?21400:10700;
-    const impGlobal=Math.min(reste,cap);
-    const report=Math.max(reste-cap,0);
-    const ecoAn1=impFoncier*(tmi+ps)+impGlobal*tmi;
-    const base=Math.min(s.prix,300000);
-    const taux={6:0.12,9:0.18,12:0.21}[s.duree];
-    const redTotal=base*taux, redAn=redTotal/s.duree;
-    const travauxMin=s.prix*0.25;
-    const isDef=s.mode==='deficit';
-    const rootStyle={};
-    if(this.props.primaryGreen) rootStyle['--green']=this.props.primaryGreen;
-    if(this.props.accentGold) rootStyle['--gold']=this.props.accentGold;
-    const faq=[
-      {q:"Puis-je cumuler déficit foncier et Denormandie ?",a:"Pas sur un même bien : un logement relève soit du régime du déficit foncier, soit de la réduction Denormandie. En revanche, vous pouvez détenir plusieurs biens et combiner les deux stratégies au sein de votre patrimoine, selon votre fiscalité."},
-      {q:"Quels travaux sont éligibles au déficit foncier ?",a:"Les dépenses d'entretien, de réparation et d'amélioration d'un bien loué nu sont déductibles. Les travaux de construction, reconstruction ou agrandissement en sont exclus. Nous validons l'éligibilité de chaque poste avant l'opération."},
-      {q:"Combien de temps dois-je conserver le bien en location ?",a:"En déficit foncier, l'engagement est de 3 ans après la dernière imputation sur le revenu global. En Denormandie, vous vous engagez à louer 6, 9 ou 12 ans selon le taux de réduction choisi."},
-      {q:"Le Denormandie compte-t-il dans le plafonnement des niches fiscales ?",a:"Oui. La réduction Denormandie entre dans le plafond global des avantages fiscaux de 10 000 €/an. Le déficit foncier, lui, n'est pas concerné par ce plafond — c'est l'un de ses principaux atouts."},
-      {q:"Transac Express gère-t-il les travaux de rénovation ?",a:"Oui. Aménageur et réhabilitateur depuis plus de 20 ans, nous pilotons l'opération de l'acquisition à la livraison : étude fiscale, sélection du bien, chiffrage et suivi de chantier avec nos partenaires."}
+  state = {
+    mode: 'deficit',
+    travaux: 80000,
+    foncier: 9600,
+    tmi: 41,
+    duree: 9,
+    prix: 200000,
+    rge: false,
+    openFaq: 0,
+    sent: false,
+  };
+  fmt(n) {
+    return new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(Math.round(n));
+  }
+  renderVals() {
+    const s = this.state,
+      tmi = s.tmi / 100,
+      ps = 0.172;
+    const impFoncier = Math.min(s.travaux, s.foncier);
+    const reste = s.travaux - impFoncier;
+    const cap = s.rge ? 21400 : 10700;
+    const impGlobal = Math.min(reste, cap);
+    const report = Math.max(reste - cap, 0);
+    const ecoAn1 = impFoncier * (tmi + ps) + impGlobal * tmi;
+    const base = Math.min(s.prix, 300000);
+    const taux = { 6: 0.12, 9: 0.18, 12: 0.21 }[s.duree];
+    const redTotal = base * taux,
+      redAn = redTotal / s.duree;
+    const travauxMin = s.prix * 0.25;
+    const isDef = s.mode === 'deficit';
+    const rootStyle = {};
+    if (this.props.primaryGreen) rootStyle['--green'] = this.props.primaryGreen;
+    if (this.props.accentGold) rootStyle['--gold'] = this.props.accentGold;
+    const faq = [
+      {
+        q: 'Puis-je cumuler déficit foncier et Denormandie ?',
+        a: 'Pas sur un même bien : un logement relève soit du régime du déficit foncier, soit de la réduction Denormandie. En revanche, vous pouvez détenir plusieurs biens et combiner les deux stratégies au sein de votre patrimoine, selon votre fiscalité.',
+      },
+      {
+        q: 'Quels travaux sont éligibles au déficit foncier ?',
+        a: "Les dépenses d'entretien, de réparation et d'amélioration d'un bien loué nu sont déductibles. Les travaux de construction, reconstruction ou agrandissement en sont exclus. Nous validons l'éligibilité de chaque poste avant l'opération.",
+      },
+      {
+        q: 'Combien de temps dois-je conserver le bien en location ?',
+        a: "En déficit foncier, l'engagement est de 3 ans après la dernière imputation sur le revenu global. En Denormandie, vous vous engagez à louer 6, 9 ou 12 ans selon le taux de réduction choisi.",
+      },
+      {
+        q: 'Le Denormandie compte-t-il dans le plafonnement des niches fiscales ?',
+        a: "Oui. La réduction Denormandie entre dans le plafond global des avantages fiscaux de 10 000 €/an. Le déficit foncier, lui, n'est pas concerné par ce plafond — c'est l'un de ses principaux atouts.",
+      },
+      {
+        q: 'Transac Express gère-t-il les travaux de rénovation ?',
+        a: "Oui. Aménageur et réhabilitateur depuis plus de 20 ans, nous pilotons l'opération de l'acquisition à la livraison : étude fiscale, sélection du bien, chiffrage et suivi de chantier avec nos partenaires.",
+      },
     ];
     return {
       rootStyle,
-      showStats:this.props.showStats ?? true,
-      isDef, isDen:!isDef,
-      setDef:()=>this.setState({mode:'deficit'}),
-      setDen:()=>this.setState({mode:'denormandie'}),
-      mTogDef:'mbtn'+(isDef?' on':''),
-      mTogDen:'mbtn'+(!isDef?' on':''),
-      travaux:s.travaux, foncier:s.foncier, prix:s.prix,
-      travauxF:this.fmt(s.travaux), foncierF:this.fmt(s.foncier), prixF:this.fmt(s.prix),
-      onTravaux:e=>this.setState({travaux:+e.target.value}),
-      onFoncier:e=>this.setState({foncier:+e.target.value}),
-      onPrix:e=>this.setState({prix:+e.target.value}),
-      onTmi30:()=>this.setState({tmi:30}), onTmi41:()=>this.setState({tmi:41}), onTmi45:()=>this.setState({tmi:45}),
-      onD6:()=>this.setState({duree:6}), onD9:()=>this.setState({duree:9}), onD12:()=>this.setState({duree:12}),
-      segTmi30:'seg'+(s.tmi===30?' on':''), segTmi41:'seg'+(s.tmi===41?' on':''), segTmi45:'seg'+(s.tmi===45?' on':''),
-      segD6:'seg'+(s.duree===6?' on':''), segD9:'seg'+(s.duree===9?' on':''), segD12:'seg'+(s.duree===12?' on':''),
-      ecoAn1F:this.fmt(ecoAn1), impFoncierF:this.fmt(impFoncier), impGlobalF:this.fmt(impGlobal), reportF:this.fmt(report),
-      redTotalF:this.fmt(redTotal), redAnF:this.fmt(redAn), baseF:this.fmt(base), tauxF:(taux*100).toFixed(0),
-      rge:s.rge, toggleRge:()=>this.setState({rge:!s.rge}), rgeSw:'rgesw'+(s.rge?' on':''), capF:this.fmt(cap), travauxMinF:this.fmt(travauxMin),
-      faqItems:faq.map((f,i)=>({q:f.q,a:f.a,open:s.openFaq===i,cls:'faqRow'+(s.openFaq===i?' open':''),toggle:()=>this.setState({openFaq:s.openFaq===i?-1:i})})),
-      notSent:!s.sent, sent:s.sent,
-      send:()=>this.setState({sent:true})
+      showStats: this.props.showStats ?? true,
+      isDef,
+      isDen: !isDef,
+      setDef: () => this.setState({ mode: 'deficit' }),
+      setDen: () => this.setState({ mode: 'denormandie' }),
+      mTogDef: 'mbtn' + (isDef ? ' on' : ''),
+      mTogDen: 'mbtn' + (!isDef ? ' on' : ''),
+      travaux: s.travaux,
+      foncier: s.foncier,
+      prix: s.prix,
+      travauxF: this.fmt(s.travaux),
+      foncierF: this.fmt(s.foncier),
+      prixF: this.fmt(s.prix),
+      onTravaux: (e) => this.setState({ travaux: +e.target.value }),
+      onFoncier: (e) => this.setState({ foncier: +e.target.value }),
+      onPrix: (e) => this.setState({ prix: +e.target.value }),
+      onTmi30: () => this.setState({ tmi: 30 }),
+      onTmi41: () => this.setState({ tmi: 41 }),
+      onTmi45: () => this.setState({ tmi: 45 }),
+      onD6: () => this.setState({ duree: 6 }),
+      onD9: () => this.setState({ duree: 9 }),
+      onD12: () => this.setState({ duree: 12 }),
+      segTmi30: 'seg' + (s.tmi === 30 ? ' on' : ''),
+      segTmi41: 'seg' + (s.tmi === 41 ? ' on' : ''),
+      segTmi45: 'seg' + (s.tmi === 45 ? ' on' : ''),
+      segD6: 'seg' + (s.duree === 6 ? ' on' : ''),
+      segD9: 'seg' + (s.duree === 9 ? ' on' : ''),
+      segD12: 'seg' + (s.duree === 12 ? ' on' : ''),
+      ecoAn1F: this.fmt(ecoAn1),
+      impFoncierF: this.fmt(impFoncier),
+      impGlobalF: this.fmt(impGlobal),
+      reportF: this.fmt(report),
+      redTotalF: this.fmt(redTotal),
+      redAnF: this.fmt(redAn),
+      baseF: this.fmt(base),
+      tauxF: (taux * 100).toFixed(0),
+      rge: s.rge,
+      toggleRge: () => this.setState({ rge: !s.rge }),
+      rgeSw: 'rgesw' + (s.rge ? ' on' : ''),
+      capF: this.fmt(cap),
+      travauxMinF: this.fmt(travauxMin),
+      faqItems: faq.map((f, i) => ({
+        q: f.q,
+        a: f.a,
+        open: s.openFaq === i,
+        cls: 'faqRow' + (s.openFaq === i ? ' open' : ''),
+        toggle: () => this.setState({ openFaq: s.openFaq === i ? -1 : i }),
+      })),
+      notSent: !s.sent,
+      sent: s.sent,
+      send: () => this.setState({ sent: true }),
     };
   }
 }
